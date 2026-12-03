@@ -37,7 +37,6 @@
   "potentialAction": {"@type": "ReserveAction", "target": "https://wa.me/5575992001427", "name": "Agendar avaliação"}
 }
 </script>
-<script>document.documentElement.classList.add('js')</script>
 <style>
 /*
 VOICE: calma e segura, de consultório de alto padrão; pouco texto, muito respiro.
@@ -186,7 +185,7 @@ footer a{text-underline-offset:4px}
 .flutua.on{display:flex}
 
 /* entrada suave */
-.js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .js .rv.in{opacity:1;transform:none}
 
 @media(min-width:760px){
@@ -219,7 +218,7 @@ footer a{text-underline-offset:4px}
 <header class="hero">
   <div class="mono" aria-hidden="true"><span>A</span><span>A</span></div>
   <figure class="avatar" style="margin-inline:auto;margin-block:0">
-    <img src="img/avatar.webp" width="480" height="480" alt="Dra. Aíla Andrade, de vestido branco, em retrato de estúdio" fetchpriority="high">
+    <img src="img/avatar.webp" width="400" height="400" alt="Dra. Aíla Andrade, de vestido branco, em retrato de estúdio" fetchpriority="high">
   </figure>
   <h1>Dra. Aíla Andrade</h1>
   <p class="sub">Lentes em resina</p>
@@ -318,7 +317,7 @@ footer a{text-underline-offset:4px}
       <div class="mapa" id="mapa"></div>
       <div class="info">
         <dl id="infoLocal"></dl>
-        <a class="rota" id="btnRota" target="_blank" rel="noopener" data-evt="rota" hidden>
+        <a class="rota" id="btnRota" data-evt="rota" hidden>
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>Como chegar
         </a>
       </div>
@@ -372,7 +371,7 @@ footer a{text-underline-offset:4px}
   const linha = (t, v) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`;
   if (LOCAL.endereco) {
     info.innerHTML = linha('Endereço', LOCAL.endereco) + (LOCAL.cidade ? linha('Cidade', LOCAL.cidade) : '') + (LOCAL.horario ? linha('Atendimento', LOCAL.horario) : '');
-    if (LOCAL.rota) { rota.href = LOCAL.rota; rota.hidden = false; }
+    if (/^https:\/\//.test(LOCAL.rota)) { rota.href = LOCAL.rota; rota.target = '_blank'; rota.rel = 'noopener'; rota.hidden = false; }
     if (/^https:\/\/www\.google\.com\/maps\/embed\?/.test(LOCAL.mapa)) {
       const f = document.createElement('iframe');
       f.src = LOCAL.mapa; f.title = 'Mapa do consultório'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
@@ -401,6 +400,7 @@ footer a{text-underline-offset:4px}
   // Entrada suave das seções
   const rvs = document.querySelectorAll('.rv');
   if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js');
     const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io2.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     rvs.forEach(el => io2.observe(el));
   } else rvs.forEach(el => el.classList.add('in'));
