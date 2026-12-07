@@ -100,24 +100,22 @@ svg.i.f{fill:currentColor;stroke:none;width:20px;height:20px}
 .cro{position:relative;font-size:13px;margin-top:8px;opacity:.92}
 .intro{max-width:560px;margin:0 auto;padding:36px max(20px,5vw) 0;display:grid;gap:18px;text-align:center}
 .lead{font-size:18px}
-.provador{display:grid;gap:14px;justify-items:center}
-.sorriso{width:min(62%,230px);height:auto;--dente:oklch(0.82 0.06 85);--denteB:oklch(0.77 0.06 82)}
-.sorriso .du,.sorriso .dl{stroke:light-dark(oklch(0.36 0.025 55),oklch(0.3 0.02 55));stroke-width:2.8;stroke-linejoin:round}
-.sorriso .du{fill:var(--dente)}
-.sorriso .dl{fill:var(--denteB)}
-.escala-box{position:relative;width:100%}
-.escala{display:flex;gap:4px}
-.escala span{flex:1;height:40px;border-radius:2px 2px 10px 10px;border:1px solid var(--line);display:grid;place-items:end center;padding-bottom:4px;font-size:12px;font-weight:500;color:oklch(0.3 0.03 55);transition:transform .25s,box-shadow .25s}
-.escala span.on{transform:translateY(-4px);box-shadow:0 0 0 2px var(--rose)}
-.escala span:nth-child(1){background:oklch(0.82 0.06 85)}
-.escala span:nth-child(2){background:oklch(0.86 0.048 86)}
-.escala span:nth-child(3){background:oklch(0.9 0.034 88)}
-.escala span:nth-child(4){background:oklch(0.94 0.018 90)}
-.escala span:nth-child(5){background:oklch(0.965 0.008 92)}
-#tom{position:absolute;inset:-8px 0;width:100%;height:calc(100% + 16px);margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.escala-box:has(#tom:focus-visible){outline:2px solid var(--rose);outline-offset:4px;border-radius:6px}
-.escala-leg{display:flex;justify-content:space-between;align-items:baseline;gap:8px;width:100%;font-size:13px;color:var(--soft);margin-top:-4px}
-.escala-leg output{font-family:var(--serif);font-size:20px;color:var(--ink)}
+.provador{display:grid;gap:12px;justify-items:center}
+.guia{width:100%;background:light-dark(oklch(0.3 0.04 45),oklch(0.27 0.025 50));border-radius:14px;padding:16px 12px 14px;color:var(--bandInk)}
+.abas{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,2vw,12px);align-items:end}
+.aba{all:unset;display:grid;justify-items:center;gap:6px;cursor:pointer;transition:transform .3s ease,opacity .3s ease}
+.aba b{font-family:Figtree,sans-serif;font-weight:600;font-size:clamp(12px,3.4vw,15px);letter-spacing:.02em;color:var(--bandSoft);transition:color .3s}
+.aba svg{width:100%;max-width:60px;transition:filter .3s;height:auto;filter:drop-shadow(0 4px 6px oklch(0.1 0.02 45 / 0.35))}
+.aba.on{transform:translateY(-6px) scale(1.07)}
+.aba.on svg{filter:drop-shadow(0 0 0 transparent) drop-shadow(0 6px 14px oklch(0.1 0.02 45 / 0.5)) drop-shadow(0 0 10px oklch(1 0 0 / 0.25))}
+.aba.on b{color:var(--bandInk)}
+#tom{position:absolute;inset:-6px 0;width:100%;height:calc(100% + 12px);margin:0;opacity:0;cursor:pointer;touch-action:pan-y}
+.abas:has(#tom:focus-visible){outline:2px solid oklch(0.8 0.07 25);outline-offset:6px;border-radius:8px}
+.seta-tom{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:12px;color:var(--bandSoft)}
+.seta-tom i{flex:1;height:2px;border-radius:2px;position:relative;background:linear-gradient(in oklch to right,oklch(0.85 0.09 85),oklch(0.98 0.005 100))}
+.seta-tom i::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid oklch(0.98 0.005 100);border-right:0}
+.tom-sel{font-size:15px;color:var(--soft)}
+.tom-sel output{font-family:var(--serif);font-size:24px;color:var(--ink);margin-right:6px}
 .nota{font-size:13px;color:var(--soft);margin-top:-6px}
 .cta{display:inline-flex;align-items:center;gap:12px;justify-self:center;min-height:56px;padding:14px 26px;border-radius:999px;background:var(--cta);color:var(--onCta);text-decoration:none;font-weight:600;font-size:17px;transition:background .3s}
 .cta:hover{background:color-mix(in oklch,var(--cta) 85%,var(--rose))}
@@ -241,13 +239,54 @@ footer a{text-underline-offset:4px}
 <div class="intro">
   <p class="lead">Agende sua avaliação e descubra qual resultado combina com o seu rosto, o seu tom de pele e o seu jeito de sorrir.</p>
   <div class="provador" id="provador">
-    <svg class="sorriso" viewBox="0 0 360 138" role="img" aria-label="Ilustração dos dentes mudando de cor conforme o tom escolhido"><path class="dl" d="M301.9 82.0H311.1Q317.0 82.0 317.0 87.9C317.0 97.6 314.9 106.0 306.5 106.0C298.1 106.0 296.0 97.6 296.0 87.9Q296.0 82.0 301.9 82.0Z"/><path class="dl" d="M48.9 82.0H58.1Q64.0 82.0 64.0 87.9C64.0 97.6 61.9 106.0 53.5 106.0C45.1 106.0 43.0 97.6 43.0 87.9Q43.0 82.0 48.9 82.0Z"/><path class="dl" d="M280.0 86.0H291.0Q297.0 86.0 297.0 92.0C297.0 104.2 294.7 114.0 285.5 114.0C276.3 114.0 274.0 104.2 274.0 92.0Q274.0 86.0 280.0 86.0Z"/><path class="dl" d="M69.0 86.0H80.0Q86.0 86.0 86.0 92.0C86.0 104.2 83.7 114.0 74.5 114.0C65.3 114.0 63.0 104.2 63.0 92.0Q63.0 86.0 69.0 86.0Z"/><path class="dl" d="M256.0 89.0H269.0Q275.0 89.0 275.0 95.0C275.0 109.8 272.5 121.0 262.5 121.0C252.5 121.0 250.0 109.8 250.0 95.0Q250.0 89.0 256.0 89.0Z"/><path class="dl" d="M91.0 89.0H104.0Q110.0 89.0 110.0 95.0C110.0 109.8 107.5 121.0 97.5 121.0C87.5 121.0 85.0 109.8 85.0 95.0Q85.0 89.0 91.0 89.0Z"/><path class="dl" d="M231.0 92.0H245.0Q251.0 92.0 251.0 98.0C251.0 114.8 248.4 127.0 238.0 127.0C227.6 127.0 225.0 114.8 225.0 98.0Q225.0 92.0 231.0 92.0Z"/><path class="dl" d="M115.0 92.0H129.0Q135.0 92.0 135.0 98.0C135.0 114.8 132.4 127.0 122.0 127.0C111.6 127.0 109.0 114.8 109.0 98.0Q109.0 92.0 115.0 92.0Z"/><path class="dl" d="M208.0 94.0H219.0Q225.0 94.0 225.0 100.0C225.0 116.8 222.7 129.0 213.5 129.0C204.3 129.0 202.0 116.8 202.0 100.0Q202.0 94.0 208.0 94.0Z"/><path class="dl" d="M141.0 94.0H152.0Q158.0 94.0 158.0 100.0C158.0 116.8 155.7 129.0 146.5 129.0C137.3 129.0 135.0 116.8 135.0 100.0Q135.0 94.0 141.0 94.0Z"/><path class="dl" d="M186.0 94.0H196.0Q202.0 94.0 202.0 100.0C202.0 117.4 199.8 130.0 191.0 130.0C182.2 130.0 180.0 117.4 180.0 100.0Q180.0 94.0 186.0 94.0Z"/><path class="dl" d="M164.0 94.0H174.0Q180.0 94.0 180.0 100.0C180.0 117.4 177.8 130.0 169.0 130.0C160.2 130.0 158.0 117.4 158.0 100.0Q158.0 94.0 164.0 94.0Z"/><path class="du" d="M315.8 56.0H323.2Q328.0 56.0 328.0 51.2C328.0 40.4 326.3 32.0 319.5 32.0C312.7 32.0 311.0 40.4 311.0 51.2Q311.0 56.0 315.8 56.0Z"/><path class="du" d="M36.8 56.0H44.2Q49.0 56.0 49.0 51.2C49.0 40.4 47.3 32.0 40.5 32.0C33.7 32.0 32.0 40.4 32.0 51.2Q32.0 56.0 36.8 56.0Z"/><path class="du" d="M300.3 60.0H308.7Q314.0 60.0 314.0 54.7C314.0 39.2 312.1 28.0 304.5 28.0C296.9 28.0 295.0 39.2 295.0 54.7Q295.0 60.0 300.3 60.0Z"/><path class="du" d="M51.3 60.0H59.7Q65.0 60.0 65.0 54.7C65.0 39.2 63.1 28.0 55.5 28.0C47.9 28.0 46.0 39.2 46.0 54.7Q46.0 60.0 51.3 60.0Z"/><path class="du" d="M282.2 64.0H291.8Q298.0 64.0 298.0 57.8C298.0 38.0 295.8 24.0 287.0 24.0C278.2 24.0 276.0 38.0 276.0 57.8Q276.0 64.0 282.2 64.0Z"/><path class="du" d="M68.2 64.0H77.8Q84.0 64.0 84.0 57.8C84.0 38.0 81.8 24.0 73.0 24.0C64.2 24.0 62.0 38.0 62.0 57.8Q62.0 64.0 68.2 64.0Z"/><path class="du" d="M254.0 66.0Q258.8 71.0 265.5 73.0Q272.2 71.0 277.0 66.0C280.0 38.4 276.3 16.0 265.5 16.0C254.7 16.0 251.0 38.4 254.0 66.0Z"/><path class="du" d="M83.0 66.0Q87.8 71.0 94.5 73.0Q101.2 71.0 106.0 66.0C109.0 38.4 105.3 16.0 94.5 16.0C83.7 16.0 80.0 38.4 83.0 66.0Z"/><path class="du" d="M228.0 74.0H246.0Q253.0 74.0 253.0 67.0C253.0 38.9 249.8 20.0 237.0 20.0C224.2 20.0 221.0 38.9 221.0 67.0Q221.0 74.0 228.0 74.0Z"/><path class="du" d="M114.0 74.0H132.0Q139.0 74.0 139.0 67.0C139.0 38.9 135.8 20.0 123.0 20.0C110.2 20.0 107.0 38.9 107.0 67.0Q107.0 74.0 114.0 74.0Z"/><path class="du" d="M187.0 80.0H215.0Q222.0 80.0 222.0 73.0C222.0 37.1 217.8 14.0 201.0 14.0C184.2 14.0 180.0 37.1 180.0 73.0Q180.0 80.0 187.0 80.0Z"/><path class="du" d="M145.0 80.0H173.0Q180.0 80.0 180.0 73.0C180.0 37.1 175.8 14.0 159.0 14.0C142.2 14.0 138.0 37.1 138.0 73.0Q138.0 80.0 145.0 80.0Z"/></svg>
-    <div class="escala-box">
-      <div class="escala" aria-hidden="true"><span>A3</span><span>A2</span><span>A1</span><span>BL4</span><span>BL2</span></div>
-      <input type="range" id="tom" min="0" max="100" value="0" step="1" aria-label="Escolha o tom dos dentes, do natural ao mais claro" aria-valuetext="Tom natural A3">
+    <div class="guia">
+      <div class="abas" id="abas"><span class="aba" data-i="0" aria-hidden="true"><b>B1</b><svg viewBox="0 0 80 110"><defs>
+  <linearGradient id="gc0" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="oklch(0.880 0.062 80)"/>
+    <stop offset=".45" stop-color="oklch(0.915 0.040 84)"/>
+    <stop offset=".82" stop-color="oklch(0.910 0.028 84)"/>
+    <stop offset="1" stop-color="oklch(0.835 0.012 240)"/>
+  </linearGradient>
+  <radialGradient id="gh0" cx=".38" cy=".3" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs><path d="M40 3C63 3 77 15 77 38C77 62 73 86 69 98C66 105 60 107 52 107H28C20 107 14 105 11 98C7 86 3 62 3 38C3 15 17 3 40 3Z" fill="url(#gc0)"/><path d="M40 3C63 3 77 15 77 38C77 62 73 86 69 98C66 105 60 107 52 107H28C20 107 14 105 11 98C7 86 3 62 3 38C3 15 17 3 40 3Z" fill="url(#gh0)"/><path d="M40 3C63 3 77 15 77 38C77 62 73 86 69 98C66 105 60 107 52 107H28C20 107 14 105 11 98C7 86 3 62 3 38C3 15 17 3 40 3Z" fill="none" stroke="oklch(1 0 0 / .35)" stroke-width="1"/></svg></span><span class="aba" data-i="1" aria-hidden="true"><b>BL4</b><svg viewBox="0 0 80 110"><defs>
+  <linearGradient id="gc1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="oklch(0.900 0.048 83)"/>
+    <stop offset=".45" stop-color="oklch(0.935 0.026 87)"/>
+    <stop offset=".82" stop-color="oklch(0.930 0.018 87)"/>
+    <stop offset="1" stop-color="oklch(0.855 0.012 240)"/>
+  </linearGradient>
+  <radialGradient id="gh1" cx=".38" cy=".3" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs><path d="M40 3C63 3 77 15 77 38C77 62 73 86 69 98C66 105 60 107 52 107H28C20 107 14 105 11 98C7 86 3 62 3 38C3 15 17 3 40 3Z" fill="url(#gc1)"/><path d="M40 3C63 3 77 15 77 38C77 62 73 86 69 98C66 105 60 107 52 107H28C20 107 14 105 11 98C7 86 3 62 3 38C3 15 17 3 40 3Z" fill="url(#gh1)"/><path d="M40 3C63 3 77 15 77 38C77 62 73 86 69 98C66 105 60 107 52 107H28C20 107 14 105 11 98C7 86 3 62 3 38C3 15 17 3 40 3Z" fill="none" stroke="oklch(1 0 0 / .35)" stroke-width="1"/></svg></span><span class="aba" data-i="2" aria-hidden="true"><b>BL3</b><svg viewBox="0 0 80 110"><defs>
+  <linearGradient id="gc2" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="oklch(0.917 0.038 86)"/>
+    <stop offset=".45" stop-color="oklch(0.952 0.016 90)"/>
+    <stop offset=".82" stop-color="oklch(0.947 0.011 90)"/>
+    <stop offset="1" stop-color="oklch(0.872 0.012 240)"/>
+  </linearGradient>
+  <radialGradient id="gh2" cx=".38" cy=".3" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs><path d="M40 3C63 3 77 15 77 38C77 62 73 86 69 98C66 105 60 107 52 107H28C20 107 14 105 11 98C7 86 3 62 3 38C3 15 17 3 40 3Z" fill="url(#gc2)"/><path d="M40 3C63 3 77 15 77 38C77 62 73 86 69 98C66 105 60 107 52 107H28C20 107 14 105 11 98C7 86 3 62 3 38C3 15 17 3 40 3Z" fill="url(#gh2)"/><path d="M40 3C63 3 77 15 77 38C77 62 73 86 69 98C66 105 60 107 52 107H28C20 107 14 105 11 98C7 86 3 62 3 38C3 15 17 3 40 3Z" fill="none" stroke="oklch(1 0 0 / .35)" stroke-width="1"/></svg></span><span class="aba" data-i="3" aria-hidden="true"><b>BL2</b><svg viewBox="0 0 80 110"><defs>
+  <linearGradient id="gc3" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="oklch(0.933 0.031 91)"/>
+    <stop offset=".45" stop-color="oklch(0.968 0.009 95)"/>
+    <stop offset=".82" stop-color="oklch(0.963 0.006 95)"/>
+    <stop offset="1" stop-color="oklch(0.888 0.012 240)"/>
+  </linearGradient>
+  <radialGradient id="gh3" cx=".38" cy=".3" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs><path d="M40 3C63 3 77 15 77 38C77 62 73 86 69 98C66 105 60 107 52 107H28C20 107 14 105 11 98C7 86 3 62 3 38C3 15 17 3 40 3Z" fill="url(#gc3)"/><path d="M40 3C63 3 77 15 77 38C77 62 73 86 69 98C66 105 60 107 52 107H28C20 107 14 105 11 98C7 86 3 62 3 38C3 15 17 3 40 3Z" fill="url(#gh3)"/><path d="M40 3C63 3 77 15 77 38C77 62 73 86 69 98C66 105 60 107 52 107H28C20 107 14 105 11 98C7 86 3 62 3 38C3 15 17 3 40 3Z" fill="none" stroke="oklch(1 0 0 / .35)" stroke-width="1"/></svg></span><span class="aba" data-i="4" aria-hidden="true"><b>BL1</b><svg viewBox="0 0 80 110"><defs>
+  <linearGradient id="gc4" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="oklch(0.950 0.026 96)"/>
+    <stop offset=".45" stop-color="oklch(0.985 0.004 100)"/>
+    <stop offset=".82" stop-color="oklch(0.980 0.003 100)"/>
+    <stop offset="1" stop-color="oklch(0.905 0.012 240)"/>
+  </linearGradient>
+  <radialGradient id="gh4" cx=".38" cy=".3" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs><path d="M40 3C63 3 77 15 77 38C77 62 73 86 69 98C66 105 60 107 52 107H28C20 107 14 105 11 98C7 86 3 62 3 38C3 15 17 3 40 3Z" fill="url(#gc4)"/><path d="M40 3C63 3 77 15 77 38C77 62 73 86 69 98C66 105 60 107 52 107H28C20 107 14 105 11 98C7 86 3 62 3 38C3 15 17 3 40 3Z" fill="url(#gh4)"/><path d="M40 3C63 3 77 15 77 38C77 62 73 86 69 98C66 105 60 107 52 107H28C20 107 14 105 11 98C7 86 3 62 3 38C3 15 17 3 40 3Z" fill="none" stroke="oklch(1 0 0 / .35)" stroke-width="1"/></svg></span>
+        <input type="range" id="tom" min="0" max="4" value="3" step="1" aria-label="Escala de cor das lentes, do tom mais natural ao mais branco" aria-valuetext="BL2, branco luminoso">
+      </div>
+      <div class="seta-tom" aria-hidden="true"><span>Natural</span><i></i><span>Branco</span></div>
     </div>
-    <div class="escala-leg"><span>Tom natural</span><output id="tomNome" for="tom">A3</output><span>Tom escolhido com você</span></div>
-    <p class="nota">Arraste para ver. Ilustração: a cor ideal é definida na avaliação.</p>
+    <p class="tom-sel" aria-live="polite"><output id="tomNome" for="tom">BL2</output> <span id="tomDesc">branco luminoso</span></p>
+    <p class="nota">Toque ou passe o cursor nas cores. A cor ideal é definida com você na avaliação.</p>
   </div>
   <a class="cta js-wa" data-evt="whatsapp_agendar" href="https://wa.me/5575992001427" target="_blank" rel="noopener"><svg class="i f" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Agendar avaliação</a>
 </div>
@@ -403,43 +442,33 @@ footer a{text-underline-offset:4px}
     mapa.innerHTML = '<p><span style="font-family:var(--serif);font-size:22px;color:var(--ink)">Novo endereço em breve</span><br>Enquanto isso, fale com a gente pelo WhatsApp.</p>';
   }
 
-  // Provador de tom
+  // Provador de tom (escala de facetas)
   {
-    const R = document.getElementById('tom'), sv = document.querySelector('.sorriso'), box = document.querySelector('.escala-box');
-    const tabs = [...document.querySelectorAll('.escala span')], nome = document.getElementById('tomNome');
-    const S = [[0.82,0.06,85,'A3'],[0.86,0.048,86,'A2'],[0.9,0.034,88,'A1'],[0.94,0.018,90,'BL4'],[0.965,0.008,92,'BL2']];
-    const pinta = v => {
-      const t = Math.min(1, Math.max(0, v / 100)) * (S.length - 1), i = Math.min(S.length - 2, Math.floor(t)), f = t - i, a = S[i], b = S[i + 1];
-      const L = a[0] + (b[0] - a[0]) * f, C = a[1] + (b[1] - a[1]) * f, H = a[2] + (b[2] - a[2]) * f;
-      sv.style.setProperty('--dente', `oklch(${L.toFixed(3)} ${C.toFixed(3)} ${H.toFixed(1)})`);
-      sv.style.setProperty('--denteB', `oklch(${(L - 0.05).toFixed(3)} ${C.toFixed(3)} ${(H - 3).toFixed(1)})`);
-      const k = Math.round(t); tabs.forEach((el, j) => el.classList.toggle('on', j === k));
-      nome.textContent = S[k][3];
-      R.setAttribute('aria-valuetext', (k === 0 ? 'Tom natural ' : k === S.length - 1 ? 'Tom mais claro ' : 'Tom ') + S[k][3]);
+    const R = document.getElementById('tom'), box = document.getElementById('abas');
+    const abas = [...box.querySelectorAll('.aba')], nome = document.getElementById('tomNome'), desc = document.getElementById('tomDesc');
+    const S = [['B1','o mais natural'],['BL4','branco natural'],['BL3','branco suave'],['BL2','branco luminoso'],['BL1','o mais branco']];
+    const marca = k => {
+      k = Math.max(0, Math.min(4, k)); R.value = k;
+      abas.forEach((el, j) => el.classList.toggle('on', j === k));
+      nome.textContent = S[k][0]; desc.textContent = S[k][1];
+      R.setAttribute('aria-valuetext', S[k][0] + ', ' + S[k][1]);
     };
     let tocou = false;
-    R.addEventListener('input', () => { tocou = true; pinta(+R.value); });
-    // no computador, basta passar o cursor
+    R.addEventListener('input', () => { tocou = true; marca(+R.value); });
     box.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return;
-      const r = box.getBoundingClientRect(); R.value = Math.round((e.clientX - r.left) / r.width * 100); tocou = true; pinta(+R.value);
+      const r = box.getBoundingClientRect(); tocou = true; marca(Math.floor((e.clientX - r.left) / r.width * 5));
     });
-    pinta(0);
-    // demonstração única quando aparece na tela
-    const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduz && 'IntersectionObserver' in window) {
+    box.addEventListener('pointerdown', e => { const r = box.getBoundingClientRect(); tocou = true; marca(Math.floor((e.clientX - r.left) / r.width * 5)); });
+    marca(3);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
       const ioT = new IntersectionObserver(([e]) => {
         if (!e.isIntersecting) return; ioT.disconnect();
-        const t0 = performance.now(), dur = 2200;
-        const passo = now => {
-          if (tocou) return;
-          const x = Math.min(1, (now - t0) / dur), v = (1 - Math.cos(Math.PI * x)) / 2 * 100;
-          R.value = Math.round(v); pinta(v);
-          if (x < 1) requestAnimationFrame(passo);
-        };
-        setTimeout(() => requestAnimationFrame(passo), 500);
+        const seq = [0, 1, 2, 3, 4, 3]; let n = 0;
+        const roda = () => { if (tocou || n >= seq.length) return; marca(seq[n++]); setTimeout(roda, 420); };
+        setTimeout(roda, 500);
       }, { threshold: 0.6 });
-      ioT.observe(sv);
+      ioT.observe(box);
     }
   }
 
